@@ -1,0 +1,29 @@
+# for fastapi
+fastapi
+uvicorn
+
+
+# for langchain
+langchain
+langchain-community
+
+#chroma database
+chromadb
+langchain-chroma
+
+
+# for gemini api key
+langchain-google-genai
+
+#user for text splitter
+langchain-text-splitters
+
+# document loader
+pypdf
+
+# for env variables
+python-dotenv
+
+
+# for data valiation
+pydantic
