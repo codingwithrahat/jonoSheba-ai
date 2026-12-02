@@ -69,22 +69,29 @@ def ask_question(question: str, chat_history: list) -> tuple[str, list[str]]:
         ("human", "{question}"),
     ])
 
-    model = ChatGoogleGenerativeAI(
-        model=settings.CHAT_MODEL_1,
-        temperature=0.2,
-    )
-
     parser = StrOutputParser()
 
-    chain = prompt | model | parser
+    # Try primary model, fall back to CHAT_MODEL_2 if needed
+    for model_name in [settings.CHAT_MODEL_1, settings.CHAT_MODEL_2]:
+        if not model_name:
+            continue
+        try:
+            model = ChatGoogleGenerativeAI(
+                model=model_name,
+                temperature=0.2,
+            )
+            chain = prompt | model | parser
+            answer = chain.invoke({
+                "context": context,
+                "chat_history": chat_history,
+                "question": question,
+            })
+            return answer, sources
+        except Exception as e:
+            last_error = e
+            print(f"Model {model_name} failed: {type(e).__name__}: {e}")
 
-    answer = chain.invoke({
-        "context": context,
-        "chat_history": chat_history,
-        "question": question,
-    })
-
-    return answer, sources
+    raise last_error
 
 
 if __name__ == "__main__":

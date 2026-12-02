@@ -30,7 +30,8 @@ def chat(request: ChatRequest):
         answer, sources = ask_question(request.message, history)
         add_turn(request.session_id, request.message, answer)
         return ChatResponse(answer=answer, sources=sources)
-    except Exception:
+    except Exception as e:
+        print("Chat error:", type(e).__name__, str(e))
         raise HTTPException(
             status_code=502,
             detail="Abar chesta korun. Provider error.",
