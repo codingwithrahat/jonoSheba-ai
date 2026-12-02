@@ -1,0 +1,44 @@
+[
+  {
+    "service": "nid",
+    "case": "fee_calculator",
+    "name": "NID Fee Calculator / জাতীয় পরিচয়পত্র ফি হিসাব",
+    "description": "Calculate fee for NID correction application or card reissue application (সংশোধন বা রিইস্যু আবেদনের ফি হিসাব করুন)।",
+    "url": "https://services.nidw.gov.bd/nid-pub/fees"
+  },
+  {
+    "service": "nid",
+    "case": "form_download",
+    "name": "NID Form Download / ফর্ম ডাউনলোড",
+    "description": "Download official NID application, correction, and reissue forms (নতুন নিবন্ধন, সংশোধন বা রিইস্যু ফর্ম ডাউনলোড)।",
+    "url": "https://services.nidw.gov.bd/nid-pub/form/download"
+  },
+  {
+    "service": "nid",
+    "case": "claim_account",
+    "name": "Claim Online NID Account / অনলাইন একাউন্ট ক্লেইম",
+    "description": "If you already have an NID or Form Number and Date of Birth but no Online Account, claim your online account here and then log in.",
+    "url": "https://services.nidw.gov.bd/nid-pub/claim-account"
+  },
+  {
+    "service": "nid",
+    "case": "register_account",
+    "name": "New NID / Voter Registration / নতুন নিবন্ধন",
+    "description": "Register online for a new NID / voter account (নতুন ভোটার বা এনআইডি নিবন্ধন)।",
+    "url": "https://services.nidw.gov.bd/nid-pub/register-account"
+  },
+  {
+    "service": "nid",
+    "case": "home_login",
+    "name": "NID Portal Home & Login / এনআইডি হোম ও লগইন",
+    "description": "Official Bangladesh NID Application System home page and login for existing NID account holders.",
+    "url": "https://services.nidw.gov.bd/nid-pub/"
+  },
+  {
+    "service": "nid",
+    "case": "smart_card_status",
+    "name": "Smart Card Status Check / স্মার্ট কার্ড স্ট্যাটাস যাচাই",
+    "description": "Check your Smart NID Card printing and distribution status online using NID/Form number and Date of Birth (স্মার্ট কার্ডের বর্তমান অবস্থা যাচাই করুন)।",
+    "url": "https://services.nidw.gov.bd/nid-pub/card-status"
+  }
+]

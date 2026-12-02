@@ -1,0 +1,14 @@
+{
+  "nid/nid_faq_bn.txt": {
+    "service": "nid",
+    "case": "general_correction_lost_registration",
+    "source_url": "https://services.nidw.gov.bd/nid-pub/faq",
+    "fetched_at": "2026-12-02"
+  },
+  "nid/nid_links.json": {
+    "service": "nid",
+    "case": "portal_links",
+    "source_url": "https://services.nidw.gov.bd/nid-pub/",
+    "fetched_at": "2026-12-02"
+  }
+}

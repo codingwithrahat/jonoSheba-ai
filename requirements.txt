@@ -19,7 +19,12 @@ langchain-google-genai
 langchain-text-splitters
 
 # document loader
+# for pdf
 pypdf
+# for webbasedloader
+beautifulsoup4
+# for json loader
+jq
 
 # for env variables
 python-dotenv
