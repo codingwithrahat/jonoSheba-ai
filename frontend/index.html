@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JonoSheba AI</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="wordmark" aria-label="JonoSheba AI">
+        <span class="wordmark-main">JonoSheba</span>
+        <span class="wordmark-accent">AI</span>
+      </div>
+      <button type="button" id="new-chat-btn" class="new-chat-btn">Notun chat</button>
+    </header>
+
+    <main class="chat-container">
+      <section class="intro">
+        <p class="intro-text">NID, jonmo nibondhon ba passport niye jiggesh korun.</p>
+        <p class="privacy-note">Personal NID ba passport number likhben na.</p>
+        <div class="topic-buttons">
+          <button type="button" class="topic-btn" data-sample="জাতীয় পরিচয়পত্র হারিয়ে গেলে বা নষ্ট হলে কী করব?">NID</button>
+          <button type="button" class="topic-btn" data-sample="জন্ম নিবন্ধন সংশোধন করতে কী কী কাগজপত্র লাগে?">Jonmo nibondhon</button>
+          <button type="button" class="topic-btn" data-sample="ই-পাসপোর্ট আবেদন করতে কী কী কাগজপত্র ও ফি লাগে?">Passport</button>
+        </div>
+      </section>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+    </main>
+
+    <footer class="composer-wrap">
+      <form id="chat-form" class="composer">
+        <label for="message-input" class="sr-only">Apnar prosno likhun</label>
+        <textarea
+          id="message-input"
+          class="message-input"
+          rows="1"
+          maxlength="1000"
+          placeholder="Apnar prosno likhun..."
+          required
+        ></textarea>
+        <button type="submit" id="send-btn" class="send-btn">Pathan</button>
+      </form>
+      <p class="disclaimer">Fee o process poriborton hote pare. Official website e confirm korun.</p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
