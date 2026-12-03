@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -35,16 +35,16 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/style.css?v=2" />
 </head>
 <body class="min-h-screen flex flex-col bg-white text-slate-800 selection:bg-bdgreen selection:text-white">
 
   <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2 focus:outline-none">
-        <span class="text-xl sm:text-2xl font-bold tracking-tight text-bdgreen">JonoSheba</span>
-        <span class="px-2 py-0.5 text-xs font-bold bg-bdred text-white rounded-md tracking-wider">AI</span>
+      <a href="/" class="flex items-start gap-1.5 focus:outline-none">
+        <span class="font-['Space_Grotesk',sans-serif] text-xl sm:text-2xl leading-none tracking-[-0.04em]"><span class="font-bold text-bdgreen">Jono</span><span class="font-medium text-bdred">Sheba</span></span>
+        <span class="px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] leading-none bg-bdgreen/15 text-bdgreen border border-bdgreen/30 backdrop-blur-sm rounded">AI</span>
       </a>
 
       <div class="flex items-center gap-2 sm:gap-3">
@@ -97,6 +97,6 @@
     </div>
   </footer>
 
-  <script src="/chat.js"></script>
+  <script src="/chat.js?v=2"></script>
 </body>
 </html>
