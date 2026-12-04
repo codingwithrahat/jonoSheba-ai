@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JonoSheba AI | সরকারি সেবার ডিজিটাল সহায়ক</title>
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
     tailwind.config = {
@@ -35,237 +37,16 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="/style.css?v=2" />
+  <link rel="stylesheet" href="/style.css?v=3" />
 </head>
-<body class="min-h-screen flex flex-col bg-white text-slate-800 selection:bg-bdgreen selection:text-white">
+<body class="min-h-screen bg-white text-slate-800 selection:bg-bdgreen selection:text-white">
+  <div id="root"></div>
 
-  <!-- TOP NAVIGATION HEADER -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-      <a href="#" id="brand-reset" class="flex items-start gap-1.5 focus:outline-none">
-        <span class="font-['Space_Grotesk',sans-serif] text-2xl sm:text-[28px] leading-none tracking-[-0.04em]"><span class="font-bold text-bdgreen">Jono</span><span class="font-medium text-bdred">Sheba</span></span>
-        <span class="px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] leading-none bg-bdgreen/15 text-bdgreen border border-bdgreen/30 backdrop-blur-sm rounded">AI</span>
-      </a>
+  <!-- React 18 + Babel (no Node build step needed for Render) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-      <div class="flex items-center gap-3 sm:gap-5">
-        <a href="#categories" class="hidden md:inline-flex items-center text-sm font-medium text-slate-600 hover:text-bdgreen transition-colors" data-i18n="navServices">
-          আমাদের সেবা
-        </a>
-        <a href="#trust-section" class="hidden md:inline-flex items-center text-sm font-medium text-slate-600 hover:text-bdgreen transition-colors" data-i18n="navSources">
-          তথ্যসূত্র
-        </a>
-
-        <button type="button" id="new-chat-btn" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 text-bdgreen hover:bg-bdgreen-tint transition-colors cursor-pointer" data-i18n="newChatBtn">
-          নতুন চ্যাট
-        </button>
-
-        <div class="inline-flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200/80" role="group" aria-label="Language Switch">
-          <button type="button" id="btn-bn" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-bdgreen text-white transition-all cursor-pointer">
-            বাংলা
-          </button>
-          <button type="button" id="btn-en" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-            English
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="flex-grow">
-    <!-- HERO + CHAT PROMPT SECTION -->
-    <section class="pt-10 pb-8 sm:pt-14 sm:pb-12 px-4 sm:px-6 relative overflow-hidden">
-      <div class="max-w-3xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bdgreen-tint border border-bdgreen/20 text-bdgreen text-xs sm:text-sm font-medium mb-5">
-          <span class="w-2 h-2 rounded-full bg-bdred"></span>
-          <span data-i18n="heroBadge">বাংলাদেশ সরকারি সেবা তথ্য সহায়ক</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-3" data-i18n="heroTitle">
-          <span class="text-bdred">সরকারি সেবার</span> সকল তথ্য এখন <span class="text-bdgreen">এক ক্লিকেই</span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-2 leading-relaxed" data-i18n="heroSubtitle">
-          পাসপোর্ট, এনআইডি, জন্ম নিবন্ধন বা অন্যান্য সরকারি সেবা—যেকোনো প্রশ্ন করুন সহজ বাংলায় বা ইংরেজিতে।
-        </p>
-        <p class="text-xs sm:text-sm text-slate-500 mb-7" data-i18n="privacyNote">
-          দয়া করে ব্যক্তিগত NID বা পাসপোর্ট নম্বর লিখবেন না।
-        </p>
-
-        <!-- PROMPT BOX (Only Jiggasha Korun / Ask AI button) -->
-        <div class="bg-white rounded-2xl border-2 border-bdgreen shadow-lg shadow-bdgreen/5 focus-within:shadow-xl focus-within:shadow-bdgreen/10 transition-all p-2.5 sm:p-3 text-left">
-          <form id="chat-form" class="flex flex-col gap-2">
-            <label for="prompt-input" class="sr-only">Apnar prosno likhun</label>
-            <textarea
-              id="prompt-input"
-              rows="2"
-              maxlength="1000"
-              class="w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-slate-800 placeholder-slate-400 text-base sm:text-lg focus:outline-none focus:ring-0"
-              placeholder="যেমন: জাতীয় পরিচয়পত্র হারিয়ে গেলে বা নষ্ট হলে কী করব?"
-            ></textarea>
-
-            <div class="flex items-center justify-end pt-2 border-t border-slate-100 px-1">
-              <button type="submit" id="send-btn" class="px-5 py-2.5 rounded-xl bg-bdgreen hover:bg-bdgreen-dark text-white font-semibold text-sm sm:text-base flex items-center gap-2 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
-                <span data-i18n="sendBtn">জিজ্ঞাসা করুন</span>
-                <i data-lucide="send-horizontal" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- QUICK CHIPS -->
-        <div class="mt-5">
-          <p class="text-xs font-medium text-slate-400 mb-2.5 uppercase tracking-wider" data-i18n="quickPromptLabel">জনপ্রিয় প্রশ্নসমূহ (ক্লিক করে উত্তর দেখুন)</p>
-          <div class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" class="topic-btn px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:border-bdgreen hover:bg-bdgreen-light/60 text-slate-700 hover:text-bdgreen text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 cursor-pointer" data-query-bn="জাতীয় পরিচয়পত্র হারিয়ে গেলে বা সংশোধন করতে কী করব?" data-query-en="What should I do if my NID card is lost or needs correction?">
-              <span>🪪</span>
-              <span data-i18n="chip1">এনআইডি সংশোধন ও হারানো কার্ড</span>
-            </button>
-            <button type="button" class="topic-btn px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:border-bdgreen hover:bg-bdgreen-light/60 text-slate-700 hover:text-bdgreen text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 cursor-pointer" data-query-bn="নতুন ভোটার বা এনআইডি নিবন্ধনের জন্য কোথায় ও কীভাবে আবেদন করব?" data-query-en="How do I register for a new NID / voter card?">
-              <span>📝</span>
-              <span data-i18n="chip2">নতুন এনআইডি নিবন্ধন</span>
-            </button>
-            <button type="button" class="topic-btn px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:border-bdgreen hover:bg-bdgreen-light/60 text-slate-700 hover:text-bdgreen text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 cursor-pointer" data-query-bn="স্মার্ট কার্ডের স্ট্যাটাস বা ফি হিসাব কোথায় দেখব?" data-query-en="Where can I check Smart Card status or NID fees?">
-              <span>💳</span>
-              <span data-i18n="chip3">স্মার্ট কার্ড ও ফি হিসাব</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- LIVE CHAT CONVERSATION AREA -->
-        <div id="chat-thread-wrap" class="hidden mt-8 text-left space-y-4">
-          <div id="messages" class="space-y-4" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICE CATEGORIES GRID (আমাদের সেবা) -->
-    <section id="categories" class="py-10 sm:py-14 px-4 sm:px-6 bg-slate-50/70 border-y border-slate-100">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="w-2.5 h-2.5 rounded-full bg-bdred"></span>
-              <span class="text-xs font-bold uppercase tracking-wider text-bdgreen" data-i18n="catEyebrow">সেবা ক্যাটাগরি</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="catTitle">আমাদের সেবা</h2>
-          </div>
-          <p class="text-sm text-slate-500" data-i18n="catSubtitle">যেকোনো ক্যাটাগরিতে ক্লিক করে বিস্তারিত তথ্য জানুন</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          <button type="button" class="service-card text-left group bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-bdgreen hover:shadow-md transition-all cursor-pointer flex items-start gap-4" data-query-bn="নতুন ই-পাসপোর্ট করতে কী কী কাগজপত্র ও ফি লাগে?" data-query-en="What documents and fees are required for a new e-Passport?">
-            <div class="w-12 h-12 rounded-xl bg-bdgreen-tint group-hover:bg-bdgreen text-bdgreen group-hover:text-white flex items-center justify-center shrink-0 transition-colors relative">
-              <i data-lucide="book-open-check" class="w-6 h-6"></i>
-              <span class="w-2.5 h-2.5 rounded-full bg-bdred absolute -top-1 -right-1 border-2 border-white"></span>
-            </div>
-            <div>
-              <h3 class="font-bold text-lg text-slate-800 group-hover:text-bdgreen transition-colors" data-i18n="card1Title">পাসপোর্ট ও ভিসা</h3>
-              <p class="text-sm text-slate-500 mt-1 leading-relaxed" data-i18n="card1Desc">নতুন ই-পাসপোর্ট আবেদন, নবায়ন, ফি তালিকা এবং পুলিশ ভেরিফিকেশন তথ্য।</p>
-            </div>
-          </button>
-
-          <button type="button" class="service-card text-left group bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-bdgreen hover:shadow-md transition-all cursor-pointer flex items-start gap-4" data-query-bn="জাতীয় পরিচয়পত্র (NID) সংশোধন ও হারানো কার্ড উত্তোলনের নিয়ম কী?" data-query-en="How do I correct or reissue a lost National ID (NID) card?">
-            <div class="w-12 h-12 rounded-xl bg-bdgreen-tint group-hover:bg-bdgreen text-bdgreen group-hover:text-white flex items-center justify-center shrink-0 transition-colors relative">
-              <i data-lucide="credit-card" class="w-6 h-6"></i>
-              <span class="w-2.5 h-2.5 rounded-full bg-bdred absolute -top-1 -right-1 border-2 border-white"></span>
-            </div>
-            <div>
-              <h3 class="font-bold text-lg text-slate-800 group-hover:text-bdgreen transition-colors" data-i18n="card2Title">জাতীয় পরিচয়পত্র (NID)</h3>
-              <p class="text-sm text-slate-500 mt-1 leading-relaxed" data-i18n="card2Desc">নতুন ভোটার নিবন্ধন, এনআইডি কার্ড সংশোধন, হারানো কার্ড উত্তোলন ও স্মার্ট কার্ড।</p>
-            </div>
-          </button>
-
-          <button type="button" class="service-card text-left group bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-bdgreen hover:shadow-md transition-all cursor-pointer flex items-start gap-4" data-query-bn="অনলাইনে ই-নামজারি (e-Mutation) আবেদন কীভাবে করব?" data-query-en="How to apply for online land e-Mutation?">
-            <div class="w-12 h-12 rounded-xl bg-bdgreen-tint group-hover:bg-bdgreen text-bdgreen group-hover:text-white flex items-center justify-center shrink-0 transition-colors relative">
-              <i data-lucide="landmark" class="w-6 h-6"></i>
-              <span class="w-2.5 h-2.5 rounded-full bg-bdred absolute -top-1 -right-1 border-2 border-white"></span>
-            </div>
-            <div>
-              <h3 class="font-bold text-lg text-slate-800 group-hover:text-bdgreen transition-colors" data-i18n="card3Title">ভূমি ও নামজারি সেবা</h3>
-              <p class="text-sm text-slate-500 mt-1 leading-relaxed" data-i18n="card3Desc">ই-নামজারি আবেদন, খতিয়ান/পর্চা যাচাই এবং অনলাইনে ভূমি উন্নয়ন কর পরিশোধ।</p>
-            </div>
-          </button>
-
-          <button type="button" class="service-card text-left group bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-bdgreen hover:shadow-md transition-all cursor-pointer flex items-start gap-4" data-query-bn="অনলাইনে জন্ম নিবন্ধন আবেদন ও সংশোধন প্রক্রিয়া কী?" data-query-en="How to apply for or correct a Birth Registration certificate online?">
-            <div class="w-12 h-12 rounded-xl bg-bdgreen-tint group-hover:bg-bdgreen text-bdgreen group-hover:text-white flex items-center justify-center shrink-0 transition-colors relative">
-              <i data-lucide="file-badge" class="w-6 h-6"></i>
-              <span class="w-2.5 h-2.5 rounded-full bg-bdred absolute -top-1 -right-1 border-2 border-white"></span>
-            </div>
-            <div>
-              <h3 class="font-bold text-lg text-slate-800 group-hover:text-bdgreen transition-colors" data-i18n="card4Title">জন্ম ও মৃত্যু নিবন্ধন</h3>
-              <p class="text-sm text-slate-500 mt-1 leading-relaxed" data-i18n="card4Desc">অনলাইনে নতুন জন্ম নিবন্ধন আবেদন, তথ্য সংশোধন ও সনদ যাচাই প্রক্রিয়া।</p>
-            </div>
-          </button>
-
-          <button type="button" class="service-card text-left group bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-bdgreen hover:shadow-md transition-all cursor-pointer flex items-start gap-4" data-query-bn="অনলাইনে ই-টিন (e-TIN) ও আয়কর রিটার্ন জমা দেওয়ার নিয়ম কী?" data-query-en="How to register for e-TIN and submit online tax return?">
-            <div class="w-12 h-12 rounded-xl bg-bdgreen-tint group-hover:bg-bdgreen text-bdgreen group-hover:text-white flex items-center justify-center shrink-0 transition-colors relative">
-              <i data-lucide="receipt" class="w-6 h-6"></i>
-              <span class="w-2.5 h-2.5 rounded-full bg-bdred absolute -top-1 -right-1 border-2 border-white"></span>
-            </div>
-            <div>
-              <h3 class="font-bold text-lg text-slate-800 group-hover:text-bdgreen transition-colors" data-i18n="card5Title">আয়কর ও ভ্যাট (e-TIN)</h3>
-              <p class="text-sm text-slate-500 mt-1 leading-relaxed" data-i18n="card5Desc">ই-টিন সার্টিফিকেট তৈরি, অনলাইন আয়কর রিটার্ন (e-Return) দাখিলের নিয়মাবলি।</p>
-            </div>
-          </button>
-
-          <button type="button" class="service-card text-left group bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-bdgreen hover:shadow-md transition-all cursor-pointer flex items-start gap-4" data-query-bn="অনলাইনে পুলিশ ক্লিয়ারেন্স সার্টিফিকেট আবেদন করার উপায় কী?" data-query-en="How to apply for Police Clearance Certificate online?">
-            <div class="w-12 h-12 rounded-xl bg-bdgreen-tint group-hover:bg-bdgreen text-bdgreen group-hover:text-white flex items-center justify-center shrink-0 transition-colors relative">
-              <i data-lucide="shield" class="w-6 h-6"></i>
-              <span class="w-2.5 h-2.5 rounded-full bg-bdred absolute -top-1 -right-1 border-2 border-white"></span>
-            </div>
-            <div>
-              <h3 class="font-bold text-lg text-slate-800 group-hover:text-bdgreen transition-colors" data-i18n="card6Title">পুলিশ ক্লিয়ারেন্স ও জিডি</h3>
-              <p class="text-sm text-slate-500 mt-1 leading-relaxed" data-i18n="card6Desc">অনলাইন পুলিশ ক্লিয়ারেন্স সার্টিফিকেট আবেদন, চালান ফি এবং অনলাইন জিডি।</p>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRUST & VERIFIED SOURCES SECTION -->
-    <section id="trust-section" class="py-10 px-4 sm:px-6 bg-white">
-      <div class="max-w-5xl mx-auto">
-        <div class="rounded-2xl border border-bdgreen/25 bg-bdgreen-tint/60 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-2xl">
-            <div class="inline-flex items-center gap-2 text-bdgreen font-bold text-base sm:text-lg">
-              <i data-lucide="check-circle-2" class="w-5 h-5 text-bdgreen"></i>
-              <span data-i18n="trustTitle">যাচাইকৃত সরকারি তথ্যের উৎস (Verified Sources)</span>
-            </div>
-            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="trustDesc">
-              JonoSheba AI-এর সকল তথ্য বাংলাদেশ জাতীয় তথ্য বাতায়ন (bangladesh.gov.bd), ই-পাসপোর্ট পোর্টাল, নির্বাচন কমিশন এবং সংশ্লিষ্ট সরকারি ওয়েবসাইট থেকে সংগৃহীত।
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 shrink-0">
-            <span class="px-3 py-1.5 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-700">services.nidw.gov.bd</span>
-            <span class="px-3 py-1.5 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-700">bdris.gov.bd</span>
-            <span class="px-3 py-1.5 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-700">epassport.gov.bd</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER WITH DISCLAIMER -->
-  <footer class="bg-white border-t border-slate-200/80 py-8 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-col gap-5">
-      <div class="p-3.5 rounded-xl bg-bdred-light/50 border border-bdred/20 flex items-start gap-3">
-        <i data-lucide="info" class="w-5 h-5 text-bdred-dark shrink-0 mt-0.5"></i>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" data-i18n="disclaimerText">
-          বিশেষ দ্রষ্টব্য (Disclaimer): JonoSheba AI একটি কৃত্রিম বুদ্ধিমত্তা (AI) ভিত্তিক তথ্য সহায়ক প্ল্যাটফর্ম; এটি কোনো সরাসরি সরকারি প্রতিষ্ঠান নয়। ফি ও প্রক্রিয়া পরিবর্তন হতে পারে—চূড়ান্ত আবেদন ও ফি পরিশোধের জন্য সর্বদা সংশ্লিষ্ট সরকারি ওয়েবসাইটে যাচাই করুন।
-        </p>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
-        <div class="flex items-center gap-2">
-          <span class="font-bold text-bdgreen">JonoSheba AI</span>
-          <span>•</span>
-          <span data-i18n="footerTagline">নাগরিক সেবায় প্রযুক্তির ছোঁয়া</span>
-        </div>
-        <div>&copy; ২০২৬ JonoSheba AI. সর্বস্বত্ব সংরক্ষিত।</div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/app.js?v=2"></script>
+  <script type="text/babel" src="/App.jsx?v=1"></script>
 </body>
 </html>
