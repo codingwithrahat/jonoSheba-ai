@@ -30,6 +30,8 @@ const TEXT = {
     footerTagline: "নাগরিক সেবায় প্রযুক্তির ছোঁয়া",
     youLabel: "আপনি",
     sourceLabel: "সরকারি তথ্যসূত্র:",
+    loadingText: "উত্তর খুঁজছি...",
+    errorText: "আবার চেষ্টা করুন।",
   },
   en: {
     navServices: "Services",
@@ -56,6 +58,8 @@ const TEXT = {
     footerTagline: "Empowering Citizens with AI",
     youLabel: "You",
     sourceLabel: "Official Source:",
+    loadingText: "Thinking...",
+    errorText: "Please try again.",
   },
 };
 
@@ -157,14 +161,18 @@ function getInitialLang() {
 
 // Top Header Component
 function Header({ page, lang, onChangeLang, onGoHome, onNewChat }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const t = TEXT[lang];
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between relative">
         <button
           type="button"
-          onClick={onGoHome}
+          onClick={() => {
+            setMenuOpen(false);
+            onGoHome();
+          }}
           className="flex items-start gap-1.5 focus:outline-none cursor-pointer"
         >
           <span className="font-['Space_Grotesk',sans-serif] text-2xl sm:text-[28px] leading-none tracking-[-0.04em]">
@@ -177,39 +185,43 @@ function Header({ page, lang, onChangeLang, onGoHome, onNewChat }) {
         </button>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          {page === "home" ? (
-            <>
-              <a
-                href="#categories"
-                className="hidden md:inline-flex items-center text-sm font-medium text-slate-600 hover:text-bdgreen transition-colors"
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-4">
+            {page === "home" ? (
+              <>
+                <a
+                  href="#categories"
+                  className="text-sm font-medium text-slate-600 hover:text-bdgreen transition-colors"
+                >
+                  {t.navServices}
+                </a>
+                <a
+                  href="#trust-section"
+                  className="text-sm font-medium text-slate-600 hover:text-bdgreen transition-colors"
+                >
+                  {t.navSources}
+                </a>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={onGoHome}
+                className="text-sm font-medium text-slate-600 hover:text-bdgreen transition-colors cursor-pointer"
               >
-                {t.navServices}
-              </a>
-              <a
-                href="#trust-section"
-                className="hidden md:inline-flex items-center text-sm font-medium text-slate-600 hover:text-bdgreen transition-colors"
-              >
-                {t.navSources}
-              </a>
-            </>
-          ) : (
+                {t.homeBtn}
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={onGoHome}
-              className="px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-bdgreen transition-colors cursor-pointer"
+              onClick={onNewChat}
+              className="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-200 text-bdgreen hover:bg-bdgreen-tint transition-colors cursor-pointer"
             >
-              {t.homeBtn}
+              {t.newChatBtn}
             </button>
-          )}
+          </div>
 
-          <button
-            type="button"
-            onClick={onNewChat}
-            className="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 text-bdgreen hover:bg-bdgreen-tint transition-colors cursor-pointer"
-          >
-            {t.newChatBtn}
-          </button>
-
+          {/* Language Switch (Always visible, outside 3-dot menu) */}
           <div className="inline-flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200/80">
             <button
               type="button"
@@ -230,7 +242,63 @@ function Header({ page, lang, onChangeLang, onGoHome, onNewChat }) {
               English
             </button>
           </div>
+
+          {/* Mobile 3-dot Menu Button */}
+          <button
+            type="button"
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-xl font-bold leading-none cursor-pointer"
+          >
+            ⋮
+          </button>
         </div>
+
+        {/* Mobile 3-dot Dropdown Menu */}
+        {menuOpen && (
+          <div className="md:hidden absolute right-4 top-16 mt-1 w-48 bg-white rounded-xl border border-slate-200 shadow-lg py-2 z-50 flex flex-col">
+            {page === "home" ? (
+              <>
+                <a
+                  href="#categories"
+                  onClick={() => setMenuOpen(false)}
+                  className="px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-bdgreen-tint hover:text-bdgreen"
+                >
+                  {t.navServices}
+                </a>
+                <a
+                  href="#trust-section"
+                  onClick={() => setMenuOpen(false)}
+                  className="px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-bdgreen-tint hover:text-bdgreen"
+                >
+                  {t.navSources}
+                </a>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onGoHome();
+                }}
+                className="text-left px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-bdgreen-tint hover:text-bdgreen cursor-pointer"
+              >
+                {t.homeBtn}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onNewChat();
+              }}
+              className="text-left px-4 py-2.5 text-sm font-semibold text-bdgreen hover:bg-bdgreen-tint border-t border-slate-100 cursor-pointer"
+            >
+              {t.newChatBtn}
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );
@@ -471,7 +539,7 @@ function ChatPage({ lang, messages, isLoading, onSendMessage }) {
 
         {isLoading && (
           <div className="self-start max-w-[88%] px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-500 text-sm sm:text-base">
-            Likhchi...
+            {t.loadingText}
           </div>
         )}
 
@@ -556,7 +624,7 @@ function App() {
     } catch (err) {
       setMessages((prev) => [
         ...prev,
-        { role: "bot", text: "Abar chesta korun.", isError: true },
+        { role: "bot", text: TEXT[lang].errorText, isError: true },
       ]);
     } finally {
       setIsLoading(false);
