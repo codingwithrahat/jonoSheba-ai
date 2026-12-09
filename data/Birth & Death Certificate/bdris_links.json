@@ -1,0 +1,44 @@
+[
+  {
+    "service": "birth_death_certificate",
+    "case": "vision_and_mission",
+    "name": "Office of the Registrar General Vision & Mission / রূপকল্প ও অভিলক্ষ্য",
+    "description": "Vision and mission of the Office of the Registrar General, Birth & Death Registration Bangladesh (জন্ম ও মৃত্যু নিবন্ধন কার্যালয়ের রূপকল্প ও অভিলক্ষ্য)।",
+    "url": "https://orgbdr.gov.bd/pages/static-pages/6922df44933eb65569e20f37"
+  },
+  {
+    "service": "birth_death_certificate",
+    "case": "history",
+    "name": "Birth & Death Registration History / আমাদের ইতিহাস",
+    "description": "History and background of Birth & Death Registration in Bangladesh (বাংলাদেশে জন্ম ও মৃত্যু নিবন্ধনের ইতিহাস)।",
+    "url": "https://orgbdr.gov.bd/pages/static-pages/6922ddcf933eb65569e1664e"
+  },
+  {
+    "service": "birth_death_certificate",
+    "case": "verify_birth_certificate",
+    "name": "Verify Birth Certificate / জন্ম নিবন্ধন সনদ যাচাই",
+    "description": "Verify a Bangladesh Birth Registration Certificate online using the 17-digit registration number and date of birth (অনলাইনে জন্ম নিবন্ধন সনদ যাচাই করুন)।",
+    "url": "https://everify.bdris.gov.bd/"
+  },
+  {
+    "service": "birth_death_certificate",
+    "case": "verify_death_certificate",
+    "name": "Verify Death Certificate / মৃত্যু নিবন্ধন সনদ যাচাই",
+    "description": "Verify a Bangladesh Death Registration Certificate online using UDRN verification (অনলাইনে মৃত্যু নিবন্ধন সনদ যাচাই করুন)।",
+    "url": "https://everify.bdris.gov.bd/UDRNVerification"
+  },
+  {
+    "service": "birth_death_certificate",
+    "case": "apply_birth_certificate",
+    "name": "Birth Certificate Application / জন্ম নিবন্ধন আবেদন",
+    "description": "Apply online for a new Bangladesh Birth Registration Certificate (অনলাইনে নতুন জন্ম নিবন্ধনের জন্য আবেদন করুন)।",
+    "url": "https://bdris.gov.bd/br/application"
+  },
+  {
+    "service": "birth_death_certificate",
+    "case": "apply_death_certificate",
+    "name": "Death Certificate Application / মৃত্যু নিবন্ধন আবেদন",
+    "description": "Apply online for a Bangladesh Death Registration Certificate (অনলাইনে মৃত্যু নিবন্ধনের জন্য আবেদন করুন)।",
+    "url": "https://bdris.gov.bd/dr/application"
+  }
+]

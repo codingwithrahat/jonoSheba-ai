@@ -22,5 +22,17 @@
     "case": "portal_links",
     "source_url": "https://pcc.police.gov.bd/ords/r/pcc/pcc/home",
     "fetched_at": "2026-12-09"
+  },
+  "Birth & Death Certificate/all_about_birth_and_death.pdf": {
+    "service": "birth_death_certificate",
+    "case": "all_about_birth_and_death",
+    "source_url": "https://bdris.gov.bd/",
+    "fetched_at": "2026-12-09"
+  },
+  "Birth & Death Certificate/bdris_links.json": {
+    "service": "birth_death_certificate",
+    "case": "portal_links",
+    "source_url": "https://bdris.gov.bd/",
+    "fetched_at": "2026-12-09"
   }
 }
