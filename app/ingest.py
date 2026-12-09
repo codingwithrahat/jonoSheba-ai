@@ -1,5 +1,6 @@
 import hashlib
 import json
+import time
 from pathlib import Path
 from langchain_chroma import Chroma
 from langchain_community.document_loaders import JSONLoader, PyPDFLoader, TextLoader
@@ -99,7 +100,26 @@ vectorstore = Chroma(
 
 # Reset collection first so old/updated data stays clean
 vectorstore.reset_collection()
-vectorstore.add_documents(documents=unique_chunks, ids=ids)
+
+# Add chunks in small batches to stay within Gemini Free Tier (30k tokens/min)
+batch_size = 25
+for start in range(0, len(unique_chunks), batch_size):
+    batch_docs = unique_chunks[start : start + batch_size]
+    batch_ids = ids[start : start + batch_size]
+
+    try:
+        vectorstore.add_documents(documents=batch_docs, ids=batch_ids)
+    except Exception as e:
+        if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+            print("Rate limit hit, waiting 50 seconds...")
+            time.sleep(50)
+            vectorstore.add_documents(documents=batch_docs, ids=batch_ids)
+        else:
+            raise
+
+    print(f"Saved batch {start // batch_size + 1} ({min(start + batch_size, len(unique_chunks))}/{len(unique_chunks)})")
+    if start + batch_size < len(unique_chunks):
+        time.sleep(20)
 
 cnt = vectorstore._collection.count()
 print(f"Number of documents in the vector store: {cnt}")
