@@ -10,5 +10,17 @@
     "case": "portal_links",
     "source_url": "https://services.nidw.gov.bd/nid-pub/",
     "fetched_at": "2026-12-02"
+  },
+  "police_clearance/pcc_home.txt": {
+    "service": "police_clearance",
+    "case": "home_instructions",
+    "source_url": "https://pcc.police.gov.bd/ords/r/pcc/pcc/home",
+    "fetched_at": "2026-12-09"
+  },
+  "police_clearance/pcc_links.json": {
+    "service": "police_clearance",
+    "case": "portal_links",
+    "source_url": "https://pcc.police.gov.bd/ords/r/pcc/pcc/home",
+    "fetched_at": "2026-12-09"
   }
 }

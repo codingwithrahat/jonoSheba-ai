@@ -1,0 +1,23 @@
+[
+  {
+    "service": "police_clearance",
+    "case": "registration_form",
+    "name": "Police Clearance Registration / পুলিশ ক্লিয়ারেন্স রেজিস্ট্রেশন",
+    "description": "Register online for a Bangladesh Police Clearance Certificate (অনলাইনে পুলিশ ক্লিয়ারেন্স সার্টিফিকেটের জন্য নতুন একাউন্ট রেজিস্ট্রেশন ফর্ম)।",
+    "url": "https://pcc.police.gov.bd/ords/f?p=PCC:REGISTRATION:0::NO:4::"
+  },
+  {
+    "service": "police_clearance",
+    "case": "sign_in",
+    "name": "Police Clearance Sign In / পুলিশ ক্লিয়ারেন্স লগইন",
+    "description": "Sign in to your existing Police Clearance Certificate online account to apply or check application status (লগইন ও আবেদনের অবস্থা যাচাই)।",
+    "url": "https://pcc.police.gov.bd/ords/r/pcc/pcc/login_desktop"
+  },
+  {
+    "service": "police_clearance",
+    "case": "contact_us",
+    "name": "Police Clearance Contact Us / যোগাযোগ",
+    "description": "Official contact page and support information for Bangladesh Police Clearance Certificate (পুলিশ ক্লিয়ারেন্স সংক্রান্ত যোগাযোগ ও সহায়তা পেজ)।",
+    "url": "https://pcc.police.gov.bd/ords/r/pcc/pcc/10?clear=10"
+  }
+]
