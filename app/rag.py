@@ -18,6 +18,7 @@ Follow these rules strictly:
 5. Reply in the SAME language the user used (Bangla or English).
 6. Remind the user that fees and processes can change, so they should confirm on the official website.
 7. NEVER ask for or tell the user to share personal data such as NID number, passport number, or date of birth.
+8. Write in clean plain text only. Do NOT use Markdown symbols like ** or *; use simple numbering (1., 2.) or dashes (-).
 
 CONTEXT:
 {context}"""

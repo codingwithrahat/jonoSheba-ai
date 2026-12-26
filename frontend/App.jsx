@@ -476,6 +476,25 @@ function HomePage({ lang, onStartChat }) {
   );
 }
 
+// Safely render **bold** and * bullets as React elements (no innerHTML / XSS safe)
+function renderFormattedText(text) {
+  return text.split("\n").map((line, lineIdx) => {
+    const cleanLine = line.replace(/^\*\s+/, "• ");
+    const parts = cleanLine.split(/(\*\*[^*]+\*\*)/g);
+
+    return (
+      <div key={lineIdx} className={cleanLine.trim() === "" ? "h-2" : ""}>
+        {parts.map((part, partIdx) => {
+          if (part.startsWith("**") && part.endsWith("**")) {
+            return <strong key={partIdx}>{part.slice(2, -2)}</strong>;
+          }
+          return <span key={partIdx}>{part}</span>;
+        })}
+      </div>
+    );
+  });
+}
+
 // Dedicated Chat Page Component
 function ChatPage({ lang, messages, isLoading, onSendMessage }) {
   const [inputText, setInputText] = useState("");
@@ -516,7 +535,9 @@ function ChatPage({ lang, messages, isLoading, onSendMessage }) {
                 : "self-start max-w-[88%] px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-800 text-sm sm:text-base"
             }
           >
-            <div className="chat-answer-text">{msg.text}</div>
+            <div className="chat-answer-text">
+              {msg.role === "bot" ? renderFormattedText(msg.text) : msg.text}
+            </div>
 
             {msg.sources && msg.sources.length > 0 && (
               <div className="mt-3 pt-2.5 border-t border-slate-100 flex flex-col gap-1">
