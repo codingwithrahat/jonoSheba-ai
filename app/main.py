@@ -1,7 +1,12 @@
+from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
+from langchain_chroma import Chroma
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
+from app.config import settings
+from app.ingest import run_ingest
 from app.memory import add_turn, get_history
 from app.rag import ask_question
 from app.schemas import ChatRequest, ChatResponse, HealthResponse
@@ -9,16 +14,36 @@ from app.schemas import ChatRequest, ChatResponse, HealthResponse
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Ensure ChromaDB is populated on startup (needed on hosts like Azure)."""
+    try:
+        embeddings = GoogleGenerativeAIEmbeddings(model=settings.EMBEDDING_MODEL)
+        vectorstore = Chroma(
+            embedding_function=embeddings,
+            persist_directory=str(BASE_DIR / settings.CHROMA_DIR),
+            collection_name="jonosheba",
+        )
+        if vectorstore._collection.count() == 0:
+            print("ChromaDB is empty — running ingest on startup...")
+            run_ingest()
+    except Exception as e:
+        print("Startup Chroma check failed:", type(e).__name__, str(e))
+    yield
+
+
 app = FastAPI(
     title="JonoSheba AI",
-    description="Official Bangladesh government service guide (NID, Birth Certificate, Passport)",
+    description="Official Bangladesh government service guide (NID, Birth Certificate, Passport, Police Clearance)",
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 
 @app.get("/health", response_model=HealthResponse)
 def health_check():
-    """Simple health check endpoint for local testing and Render."""
+    """Simple health check endpoint for local testing, Render, and Azure."""
     return HealthResponse(status="ok")
 
 

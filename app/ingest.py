@@ -13,51 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 SOURCES_FILE = DATA_DIR / "sources.json"
 
-# 1. Load metadata from sources.json (service, source_url, fetched_at)
-sources_meta = {}
-if SOURCES_FILE.exists():
-    with open(SOURCES_FILE, "r", encoding="utf-8") as f:
-        sources_meta = json.load(f)
 
-# 2. Load all .txt and .pdf files from data/
-documents = []
-
-for file_path in sorted(DATA_DIR.rglob("*.txt")):
-    loader = TextLoader(str(file_path), encoding="utf-8")
-    docs = loader.load()
-
-    rel_path = file_path.relative_to(DATA_DIR).as_posix()
-    meta = sources_meta.get(rel_path, {})
-
-    for doc in docs:
-        doc.metadata["service"] = meta.get("service", file_path.parent.name)
-        doc.metadata["source_url"] = meta.get("source_url", "")
-        doc.metadata["fetched_at"] = meta.get("fetched_at", "")
-        documents.append(doc)
-
-for file_path in sorted(DATA_DIR.rglob("*.pdf")):
-    loader = PyPDFLoader(str(file_path))
-    docs = loader.load()
-
-    rel_path = file_path.relative_to(DATA_DIR).as_posix()
-    meta = sources_meta.get(rel_path, {})
-
-    for doc in docs:
-        doc.metadata["service"] = meta.get("service", file_path.parent.name)
-        doc.metadata["source_url"] = meta.get("source_url", "")
-        doc.metadata["fetched_at"] = meta.get("fetched_at", "")
-        documents.append(doc)
-
-# 3. Split .txt and .pdf documents into chunks
-# 10-20% overlap helps keep context between chunks
-splitter = RecursiveCharacterTextSplitter(
-    chunk_size=800,
-    chunk_overlap=100,
-)
-chunks = splitter.split_documents(documents)
-
-
-# 4. Load *_links.json using JSONLoader (without splitting)
 def extract_link_metadata(record: dict, metadata: dict) -> dict:
     metadata["service"] = record.get("service", "")
     metadata["source_url"] = record.get("url", "")
@@ -65,61 +21,110 @@ def extract_link_metadata(record: dict, metadata: dict) -> dict:
     return metadata
 
 
-link_docs = []
-for file_path in sorted(DATA_DIR.rglob("*_links.json")):
-    loader = JSONLoader(
-        file_path=str(file_path),
-        jq_schema=".[]",
-        text_content=False,
-        metadata_func=extract_link_metadata,
+def run_ingest() -> int:
+    """Load all data files, split into chunks, and save into ChromaDB."""
+    # 1. Load metadata from sources.json (service, source_url, fetched_at)
+    sources_meta = {}
+    if SOURCES_FILE.exists():
+        with open(SOURCES_FILE, "r", encoding="utf-8") as f:
+            sources_meta = json.load(f)
+
+    # 2. Load all .txt and .pdf files from data/
+    documents = []
+
+    for file_path in sorted(DATA_DIR.rglob("*.txt")):
+        loader = TextLoader(str(file_path), encoding="utf-8")
+        docs = loader.load()
+
+        rel_path = file_path.relative_to(DATA_DIR).as_posix()
+        meta = sources_meta.get(rel_path, {})
+
+        for doc in docs:
+            doc.metadata["service"] = meta.get("service", file_path.parent.name)
+            doc.metadata["source_url"] = meta.get("source_url", "")
+            doc.metadata["fetched_at"] = meta.get("fetched_at", "")
+            documents.append(doc)
+
+    for file_path in sorted(DATA_DIR.rglob("*.pdf")):
+        loader = PyPDFLoader(str(file_path))
+        docs = loader.load()
+
+        rel_path = file_path.relative_to(DATA_DIR).as_posix()
+        meta = sources_meta.get(rel_path, {})
+
+        for doc in docs:
+            doc.metadata["service"] = meta.get("service", file_path.parent.name)
+            doc.metadata["source_url"] = meta.get("source_url", "")
+            doc.metadata["fetched_at"] = meta.get("fetched_at", "")
+            documents.append(doc)
+
+    # 3. Split .txt and .pdf documents into chunks
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=800,
+        chunk_overlap=100,
     )
-    link_docs.extend(loader.load())
+    chunks = splitter.split_documents(documents)
 
-all_chunks = chunks + link_docs
+    # 4. Load *_links.json using JSONLoader (without splitting)
+    link_docs = []
+    for file_path in sorted(DATA_DIR.rglob("*_links.json")):
+        loader = JSONLoader(
+            file_path=str(file_path),
+            jq_schema=".[]",
+            text_content=False,
+            metadata_func=extract_link_metadata,
+        )
+        link_docs.extend(loader.load())
 
-# 5. Create stable content-hash IDs so re-running does not create duplicates
-ids = []
-unique_chunks = []
-seen_ids = set()
+    all_chunks = chunks + link_docs
 
-for doc in all_chunks:
-    doc_id = hashlib.sha256(doc.page_content.encode("utf-8")).hexdigest()[:16]
-    if doc_id not in seen_ids:
-        seen_ids.add(doc_id)
-        ids.append(doc_id)
-        unique_chunks.append(doc)
+    # 5. Create stable content-hash IDs so re-running does not create duplicates
+    ids = []
+    unique_chunks = []
+    seen_ids = set()
 
-# 6. Embed and save to Chroma vector store
-vectorstore = Chroma(
-    embedding_function=GoogleGenerativeAIEmbeddings(
-        model=settings.EMBEDDING_MODEL
-    ),
-    persist_directory=str(BASE_DIR / settings.CHROMA_DIR),
-    collection_name="jonosheba",
-)
+    for doc in all_chunks:
+        doc_id = hashlib.sha256(doc.page_content.encode("utf-8")).hexdigest()[:16]
+        if doc_id not in seen_ids:
+            seen_ids.add(doc_id)
+            ids.append(doc_id)
+            unique_chunks.append(doc)
 
-# Reset collection first so old/updated data stays clean
-vectorstore.reset_collection()
+    # 6. Embed and save to Chroma vector store
+    vectorstore = Chroma(
+        embedding_function=GoogleGenerativeAIEmbeddings(
+            model=settings.EMBEDDING_MODEL
+        ),
+        persist_directory=str(BASE_DIR / settings.CHROMA_DIR),
+        collection_name="jonosheba",
+    )
 
-# Add chunks in small batches to stay within Gemini Free Tier (30k tokens/min)
-batch_size = 25
-for start in range(0, len(unique_chunks), batch_size):
-    batch_docs = unique_chunks[start : start + batch_size]
-    batch_ids = ids[start : start + batch_size]
+    vectorstore.reset_collection()
 
-    try:
-        vectorstore.add_documents(documents=batch_docs, ids=batch_ids)
-    except Exception as e:
-        if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-            print("Rate limit hit, waiting 50 seconds...")
-            time.sleep(50)
+    # Add chunks in small batches to stay within Gemini Free Tier (30k tokens/min)
+    batch_size = 25
+    for start in range(0, len(unique_chunks), batch_size):
+        batch_docs = unique_chunks[start : start + batch_size]
+        batch_ids = ids[start : start + batch_size]
+
+        try:
             vectorstore.add_documents(documents=batch_docs, ids=batch_ids)
-        else:
-            raise
+        except Exception as e:
+            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+                print("Rate limit hit, waiting 50 seconds...")
+                time.sleep(50)
+                vectorstore.add_documents(documents=batch_docs, ids=batch_ids)
+            else:
+                raise
 
-    print(f"Saved batch {start // batch_size + 1} ({min(start + batch_size, len(unique_chunks))}/{len(unique_chunks)})")
-    if start + batch_size < len(unique_chunks):
-        time.sleep(20)
+        print(f"Saved batch {start // batch_size + 1} ({min(start + batch_size, len(unique_chunks))}/{len(unique_chunks)})")
+        if start + batch_size < len(unique_chunks):
+            time.sleep(20)
 
-cnt = vectorstore._collection.count()
-print(f"Number of documents in the vector store: {cnt}")
+    cnt = vectorstore._collection.count()
+    print(f"Number of documents in the vector store: {cnt}")
+    return cnt
+
+
+if __name__ == "__main__":
+    run_ingest()
